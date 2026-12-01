@@ -1,0 +1,143 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حكاية · Hekaya</title>
+<style>
+:root{--red:#8B0000;--glow:#ff2a2a;--gold:#d4af37;--bg:#0a0000;--card:#170606;--tx:#f6ece4;--mut:#b99a92}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#3a0505 0,#0a0000 60%) fixed;color:var(--tx);font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 90px}
+h1,h2,h3{margin:.3em 0}.logo{font-size:44px;font-weight:900;text-align:center;color:#fff;text-shadow:0 0 12px var(--glow),0 0 34px var(--red),0 0 2px var(--gold);letter-spacing:1px;animation:pulse 3s infinite}
+@keyframes pulse{50%{text-shadow:0 0 22px var(--glow),0 0 60px var(--red),0 0 2px var(--gold)}}
+.tag{text-align:center;color:var(--gold);margin-bottom:18px}
+.card{background:linear-gradient(160deg,#220707,#120303);border:1px solid #4a1414;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 30px #0008;animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+input,textarea,select{width:100%;background:#0d0303;color:var(--tx);border:1px solid #5a1a1a;border-radius:12px;padding:12px;font:inherit;margin:6px 0}
+textarea{min-height:120px;resize:vertical}label{color:var(--mut);font-size:14px}
+button,.btn{background:linear-gradient(135deg,var(--red),#c31212);color:#fff;border:1px solid var(--gold);border-radius:14px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;display:inline-block;text-decoration:none}
+button:disabled{opacity:.5}button.ghost{background:transparent;border-color:#5a1a1a;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.opt{border:1px solid #5a1a1a;border-radius:14px;padding:12px;cursor:pointer;background:#0d0303;transition:.2s;flex:1 1 40%;text-align:center}
+.opt.on{border-color:var(--gold);background:#2a0a0a;box-shadow:0 0 16px #8b000099}
+.film{display:flex;gap:4px;margin:10px 0 14px;padding:6px 8px;background:#000;border:1px solid #333;border-radius:8px;position:relative}
+.film i{flex:1;height:26px;border-radius:3px;background:#222;border:1px dashed #444;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:#777}
+.film i.on{background:var(--red);color:#fff;border-color:var(--gold);box-shadow:0 0 10px var(--glow)}
+.film i.done{background:#3a2a05;color:var(--gold)}
+.thread{height:3px;background:linear-gradient(90deg,transparent,var(--glow),transparent);box-shadow:0 0 12px var(--glow);margin-bottom:10px}
+.err{background:#3a0707;border:1px solid #c33;color:#ffb4b4;border-radius:12px;padding:12px;margin:10px 0}
+.load{text-align:center;color:var(--gold);padding:26px}.spin{width:38px;height:38px;border:4px solid #4a1414;border-top-color:var(--glow);border-radius:50%;margin:0 auto 10px;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.bar{height:10px;background:#2a0a0a;border-radius:6px;overflow:hidden}.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .6s}
+video{width:100%;border-radius:14px;background:#000;max-height:70vh}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0d0202ee;border-top:1px solid #4a1414;display:flex;justify-content:center;gap:4px;padding:6px;backdrop-filter:blur(8px);z-index:5}
+nav a{color:var(--mut);padding:8px 12px;border-radius:10px;font-size:14px;cursor:pointer}nav a.on{color:#fff;background:var(--red)}
+.small{font-size:13px;color:var(--mut)}.mut{color:var(--mut)}.badge{background:var(--gold);color:#000;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #3a1010;padding:6px;text-align:start}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--gold)}
+a{color:var(--gold)}.own{margin-top:8px;font-size:12px;color:var(--mut);text-align:center}
+</style></head><body><div class="wrap" id="app"></div><div id="nav"></div>
+<script>
+const T={ar:{dir:'rtl',app:'حكاية',tag:'احكي فكرتك... واحنا نطلّعها فيديو',email:'البريد الإلكتروني',pw:'كلمة المرور (8 حروف على الأقل)',name:'الاسم',login:'دخول',signup:'إنشاء حساب',logout:'خروج',haveacc:'عندك حساب؟',noacc:'مفيش حساب؟',needlogin:'لازم تسجل دخول قبل أي استخدام',
+ s1:'الفصل الأول: الفكرة',s2:'الفصل الثاني: نوع الفيديو',s3:'الفصل الثالث: الشكل والمدة',s4:'الفصل الرابع: النتيجة',inp:'اكتب فكرتك أو موضوعك، أو سجّل بصوتك',photos:'صور (من 1 إلى 6، اختياري)',mic:'🎤 سجّل بصوتك',next:'التالي',back:'رجوع',make:'اعمل الفيديو',
+ research:'ابحث عن معلومات عن الموضوع أولًا (ويكيبيديا)',vt:{story:'حكاية',facts:'معلومات',promo:'إعلان',quote:'اقتباس'},st:{blood:'أحمر دموي',gold:'ذهبي',clean:'أزرق نظيف',neon:'نيون'},dur:'المدة (ثانية)',voice:'الصوت',vf:'أنثى',vm:'ذكر',vl:'لغة الفيديو',
+ download:'تحميل',share:'مشاركة',again:'فيديو جديد',retry:'إعادة المحاولة',loading:'بنحمّل…',my:'فيديوهاتي',plans:'الخطط',settings:'الإعدادات',admin:'المشرف',create:'إنشاء',empty:'لسه معملتش فيديوهات',
+ wm:'علامة مائية باسمي داخل الفيديو',own:'© الفيديو ملك صاحب الحساب «{n}». ممنوع إعادة النشر من غير إذنه.',legal:'الحقوق والشروط والخصوصية',used:'استخدمت {u} من {d} فيديو اليوم',
+ sub:'اطلب الاشتراك',subok:'اتسجل طلبك. المشرف هيفعّل الخطة بعد تأكيد الدفع.',price:'السعر',perday:'فيديو/يوم',lang:'اللغة',err:{bad_login:'البريد أو كلمة المرور غلط',email_exists:'البريد ده مسجل قبل كده',short_password:'كلمة المرور قصيرة',bad_email:'البريد غير صحيح',limit:'وصلت للحد اليومي. رقّي خطتك أو جرب بكرة.',empty:'اكتب فكرتك الأول',too_many:'محاولات كتير، استنى شوية',net:'مشكلة في الاتصال'},
+ narr:['بنجهّز مشاهدك…'],del:'حذف',ask:'متأكد؟',script:'السكريبت',sources:'المصادر',copyright:'الحقوق',terms:'الشروط',privacy:'الخصوصية',
+ L_copy:'جميع حقوق «حكاية» محفوظة. المحتوى الذي تنشئه ملك لك، وأنت المسؤول عن الصور والنصوص التي ترفعها وعن امتلاكك لحقوقها. لا ترفع محتوى مخالفًا أو مسيئًا أو منتهكًا لحقوق الغير.',
+ L_terms:'باستخدامك التطبيق توافق على: الاستخدام المشروع فقط، عدم محاولة اختراق الخدمة، حد يومي حسب الخطة، وحق المشرف في إيقاف أي حساب مخالف. الخدمة مقدمة كما هي.',
+ L_priv:'نحفظ بريدك واسمك وكلمة مرور مشفرة (PBKDF2)، وفيديوهاتك تظهر لحسابك فقط. نستخدم ويكيبيديا للبحث عن المعلومات (يُرسل لها موضوع البحث فقط) وخدمة صوت لتحويل النص لكلام. لا نبيع بياناتك، ويمكنك حذف فيديوهاتك في أي وقت.'},
+en:{dir:'ltr',app:'Hekaya',tag:'Tell your idea. We turn it into video.',email:'Email',pw:'Password (min 8 chars)',name:'Name',login:'Log in',signup:'Sign up',logout:'Log out',haveacc:'Have an account?',noacc:'No account?',needlogin:'Log in required before any use',
+ s1:'Chapter 1: The idea',s2:'Chapter 2: Video type',s3:'Chapter 3: Look & length',s4:'Chapter 4: The result',inp:'Write your idea or topic, or record your voice',photos:'Photos (1–6, optional)',mic:'🎤 Record voice',next:'Next',back:'Back',make:'Make the video',
+ research:'Research the topic first (Wikipedia)',vt:{story:'Story',facts:'Facts',promo:'Promo',quote:'Quote'},st:{blood:'Blood red',gold:'Gold',clean:'Clean blue',neon:'Neon'},dur:'Length (seconds)',voice:'Voice',vf:'Female',vm:'Male',vl:'Video language',
+ download:'Download',share:'Share',again:'New video',retry:'Retry',loading:'Loading…',my:'My videos',plans:'Plans',settings:'Settings',admin:'Admin',create:'Create',empty:'No videos yet',
+ wm:'Burn my name into the video as a watermark',own:'© This video belongs to the account owner "{n}". Do not republish without permission.',legal:'Rights, terms & privacy',used:'Used {u} of {d} videos today',
+ sub:'Request plan',subok:'Request recorded. The admin will activate your plan after confirming payment.',price:'Price',perday:'videos/day',lang:'Language',err:{bad_login:'Wrong email or password',email_exists:'Email already registered',short_password:'Password too short',bad_email:'Invalid email',limit:'Daily limit reached. Upgrade or try tomorrow.',empty:'Write your idea first',too_many:'Too many attempts, wait a bit',net:'Connection problem'},
+ del:'Delete',ask:'Sure?',script:'Script',sources:'Sources',copyright:'Rights',terms:'Terms',privacy:'Privacy',
+ L_copy:'All rights to Hekaya are reserved. Content you create is yours, and you are responsible for the photos and text you upload and for owning their rights. Do not upload unlawful, abusive or infringing content.',
+ L_terms:'By using the app you agree to lawful use only, no attempts to attack the service, the daily limit of your plan, and the admin\'s right to suspend violating accounts. The service is provided as is.',
+ L_priv:'We store your email, name and a hashed password (PBKDF2). Your videos are visible only to your account. We use Wikipedia for research (only the topic is sent) and a text-to-speech service for voice. We do not sell your data, and you can delete your videos any time.'},
+fr:{dir:'ltr',app:'Hekaya',tag:'Racontez votre idée. On en fait une vidéo.',email:'E-mail',pw:'Mot de passe (8 caractères min.)',name:'Nom',login:'Connexion',signup:'Créer un compte',logout:'Déconnexion',haveacc:'Déjà un compte ?',noacc:'Pas de compte ?',needlogin:'Connexion obligatoire avant toute utilisation',
+ s1:'Chapitre 1 : L\'idée',s2:'Chapitre 2 : Type de vidéo',s3:'Chapitre 3 : Style et durée',s4:'Chapitre 4 : Résultat',inp:'Écrivez votre idée ou sujet, ou enregistrez votre voix',photos:'Photos (1 à 6, facultatif)',mic:'🎤 Enregistrer',next:'Suivant',back:'Retour',make:'Créer la vidéo',
+ research:'Rechercher d\'abord le sujet (Wikipédia)',vt:{story:'Histoire',facts:'Faits',promo:'Promo',quote:'Citation'},st:{blood:'Rouge sang',gold:'Or',clean:'Bleu clair',neon:'Néon'},dur:'Durée (secondes)',voice:'Voix',vf:'Femme',vm:'Homme',vl:'Langue de la vidéo',
+ download:'Télécharger',share:'Partager',again:'Nouvelle vidéo',retry:'Réessayer',loading:'Chargement…',my:'Mes vidéos',plans:'Offres',settings:'Réglages',admin:'Admin',create:'Créer',empty:'Aucune vidéo',
+ wm:'Filigrane à mon nom dans la vidéo',own:'© Vidéo appartenant au titulaire du compte « {n} ». Ne pas republier sans accord.',legal:'Droits, conditions, confidentialité',used:'{u} sur {d} vidéos utilisées aujourd\'hui',
+ sub:'Demander l\'offre',subok:'Demande enregistrée. L\'admin activera l\'offre après confirmation du paiement.',price:'Prix',perday:'vidéos/jour',lang:'Langue',err:{bad_login:'E-mail ou mot de passe incorrect',email_exists:'E-mail déjà utilisé',short_password:'Mot de passe trop court',bad_email:'E-mail invalide',limit:'Limite quotidienne atteinte.',empty:'Écrivez d\'abord votre idée',too_many:'Trop d\'essais',net:'Problème de connexion'},
+ del:'Supprimer',ask:'Sûr ?',script:'Script',sources:'Sources',copyright:'Droits',terms:'Conditions',privacy:'Confidentialité',
+ L_copy:'Tous droits de Hekaya réservés. Le contenu que vous créez est à vous ; vous répondez des photos et textes importés. Pas de contenu illégal ou contrefait.',
+ L_terms:'Usage légal uniquement, pas d\'attaque du service, limite quotidienne selon l\'offre, suspension possible des comptes fautifs. Service fourni tel quel.',
+ L_priv:'Nous stockons e-mail, nom et mot de passe haché (PBKDF2). Vos vidéos ne sont visibles que de votre compte. Wikipédia (sujet seulement) et un service vocal sont utilisés. Aucune vente de données ; suppression possible à tout moment.'},
+es:{dir:'ltr',app:'Hekaya',tag:'Cuenta tu idea. La convertimos en video.',email:'Correo',pw:'Contraseña (mín. 8)',name:'Nombre',login:'Entrar',signup:'Crear cuenta',logout:'Salir',haveacc:'¿Ya tienes cuenta?',noacc:'¿Sin cuenta?',needlogin:'Debes iniciar sesión antes de usar la app',
+ s1:'Capítulo 1: La idea',s2:'Capítulo 2: Tipo de video',s3:'Capítulo 3: Estilo y duración',s4:'Capítulo 4: Resultado',inp:'Escribe tu idea o tema, o graba tu voz',photos:'Fotos (1 a 6, opcional)',mic:'🎤 Grabar voz',next:'Siguiente',back:'Atrás',make:'Crear el video',
+ research:'Investigar primero el tema (Wikipedia)',vt:{story:'Historia',facts:'Datos',promo:'Promo',quote:'Cita'},st:{blood:'Rojo sangre',gold:'Dorado',clean:'Azul limpio',neon:'Neón'},dur:'Duración (segundos)',voice:'Voz',vf:'Mujer',vm:'Hombre',vl:'Idioma del video',
+ download:'Descargar',share:'Compartir',again:'Nuevo video',retry:'Reintentar',loading:'Cargando…',my:'Mis videos',plans:'Planes',settings:'Ajustes',admin:'Admin',create:'Crear',empty:'Aún no hay videos',
+ wm:'Marca de agua con mi nombre en el video',own:'© Este video pertenece al titular de la cuenta «{n}». No republicar sin permiso.',legal:'Derechos, términos y privacidad',used:'Usaste {u} de {d} videos hoy',
+ sub:'Solicitar plan',subok:'Solicitud registrada. El admin activará el plan tras confirmar el pago.',price:'Precio',perday:'videos/día',lang:'Idioma',err:{bad_login:'Correo o contraseña incorrectos',email_exists:'Correo ya registrado',short_password:'Contraseña corta',bad_email:'Correo inválido',limit:'Límite diario alcanzado.',empty:'Escribe tu idea primero',too_many:'Demasiados intentos',net:'Problema de conexión'},
+ del:'Eliminar',ask:'¿Seguro?',script:'Guion',sources:'Fuentes',copyright:'Derechos',terms:'Términos',privacy:'Privacidad',
+ L_copy:'Todos los derechos de Hekaya reservados. El contenido que creas es tuyo y eres responsable de las fotos y textos que subes. No subas contenido ilegal o infractor.',
+ L_terms:'Uso legal únicamente, sin atacar el servicio, límite diario según el plan y derecho del admin a suspender cuentas infractoras. Servicio tal cual.',
+ L_priv:'Guardamos correo, nombre y contraseña con hash (PBKDF2). Tus videos solo los ve tu cuenta. Usamos Wikipedia (solo el tema) y un servicio de voz. No vendemos datos; puedes borrar tus videos cuando quieras.'}};
+const $=s=>document.querySelector(s);let U=null,LANG=localStorage.hl||'ar',view='create',step=1,F={vtype:'story',style:'blood',secs:30,voice:'f',research:true,text:'',files:[],vlang:null},cur=null,poll=null;
+const t=()=>T[LANG];const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(p,o={}){try{const r=await fetch('/api'+p,{credentials:'same-origin',...o});const j=await r.json().catch(()=>({}));if(r.status===401&&p!=='/login'&&p!=='/register'){U=null;render();}if(!r.ok)throw {code:j.error||'net'};return j}catch(e){if(e.code)throw e;throw {code:'net'}}}
+const em=c=>t().err[c]||t().err.net;
+function setLang(l){LANG=l;localStorage.hl=l;document.documentElement.lang=l;document.documentElement.dir=T[l].dir;if(U)api('/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:l})}).catch(()=>{});render()}
+function langSel(){return `<select onchange="setLang(this.value)" style="width:auto;margin:0">${['ar','en','fr','es'].map(l=>`<option value="${l}" ${l==LANG?'selected':''}>${{ar:'العربية',en:'English',fr:'Français',es:'Español'}[l]}</option>`).join('')}</select>`}
+function head(){return `<div class="logo">${t().app}</div><div class="tag">${t().tag}</div>`}
+function legalHtml(){return `<div class="card"><h3>${t().copyright}</h3><p class="small">${t().L_copy}</p><h3>${t().terms}</h3><p class="small">${t().L_terms}</p><h3>${t().privacy}</h3><p class="small">${t().L_priv}</p></div>`}
+let authMode='login',authErr='';
+function authView(){return `<div style="display:flex;justify-content:flex-end">${langSel()}</div>${head()}<div class="card"><div class="small" style="margin-bottom:8px">🔒 ${t().needlogin}</div>
+${authMode=='signup'?`<label>${t().name}</label><input id="a_name" autocomplete="name">`:''}<label>${t().email}</label><input id="a_email" type="email" autocomplete="email"><label>${t().pw}</label><input id="a_pw" type="password" autocomplete="${authMode=='signup'?'new-password':'current-password'}">
+${authErr?`<div class="err">${authErr}</div>`:''}<button style="width:100%;margin-top:8px" id="a_go" onclick="doAuth()">${authMode=='signup'?t().signup:t().login}</button>
+<p class="small" style="text-align:center">${authMode=='signup'?t().haveacc:t().noacc} <a href="#" onclick="authMode=authMode=='signup'?'login':'signup';authErr='';render();return false">${authMode=='signup'?t().login:t().signup}</a></p></div>
+<details class="card"><summary>${t().legal}</summary>${legalHtml()}</details>`}
+async function doAuth(){authErr='';$('#a_go').disabled=true;try{const b={email:$('#a_email').value,password:$('#a_pw').value};if(authMode=='signup')b.name=$('#a_name').value;const j=await api(authMode=='signup'?'/register':'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});U=j.user;if(T[U.lang]&&authMode!='signup')LANG=U.lang;view='create';step=1;render()}catch(e){authErr=em(e.code);render()}}
+function film(){const n=[1,2,3,4];return `<div class="thread"></div><div class="film">${n.map(i=>`<i class="${i==step?'on':i<step?'done':''}">${i}</i>`).join('')}</div>`}
+function seg(key,items){return `<div class="row">${Object.entries(items).map(([k,v])=>`<div class="opt ${F[key]==k?'on':''}" onclick="F['${key}']='${k}';render()">${v}</div>`).join('')}</div>`}
+let formErr='';
+function createView(){let h=film();h+=`<h2>${t()['s'+step]}</h2>`;
+ if(step==1){h+=`<div class="card"><label>${t().inp}</label><textarea id="f_text" maxlength="2000" oninput="F.text=this.value">${esc(F.text)}</textarea><div class="row"><button class="ghost" type="button" onclick="mic()">${t().mic}</button></div>
+ <label>${t().photos}</label><input type="file" id="f_files" accept="image/*" multiple onchange="pick(this)"><div class="thumbs" id="thumbs"></div></div>${formErr?`<div class="err">${formErr}</div>`:''}<button onclick="s1next()">${t().next}</button>`}
+ if(step==2){h+=`<div class="card">${seg('vtype',t().vt)}</div><div class="card"><label><input type="checkbox" style="width:auto" ${F.research?'checked':''} onchange="F.research=this.checked"> ${t().research}</label></div><div class="row"><button class="ghost" onclick="step=1;render()">${t().back}</button><button onclick="step=3;render()">${t().next}</button></div>`}
+ if(step==3){h+=`<div class="card"><label>${t().vl}</label><select onchange="F.vlang=this.value">${['ar','en','fr','es'].map(l=>`<option value="${l}" ${(F.vlang||LANG)==l?'selected':''}>${{ar:'العربية',en:'English',fr:'Français',es:'Español'}[l]}</option>`).join('')}</select>
+ ${seg('style',t().st)}<label>${t().dur}: <b id="dv">${F.secs}</b></label><input type="range" min="15" max="${Math.min(60,U.maxsec)}" step="5" value="${F.secs}" oninput="F.secs=+this.value;$('#dv').textContent=this.value" style="padding:0"><label>${t().voice}</label>${seg('voice',{f:t().vf,m:t().vm})}</div>
+ <div class="card"><label><input type="checkbox" style="width:auto" ${U.watermark?'checked':''} onchange="setWm(this.checked)"> ${t().wm}</label><div class="small">${t().used.replace('{u}',U.used).replace('{d}',U.daily)}</div></div>${formErr?`<div class="err">${formErr}</div>`:''}
+ <div class="row"><button class="ghost" onclick="step=2;render()">${t().back}</button><button id="mk" onclick="make()">${t().make}</button></div>`}
+ if(step==4)h+=resultView();return h}
+function pick(el){F.files=[...el.files].slice(0,6);$('#thumbs').innerHTML=F.files.map(f=>`<img src="${URL.createObjectURL(f)}">`).join('')}
+function s1next(){F.text=($('#f_text').value||'').trim();if(F.text.length<3){formErr=t().err.empty;return render()}formErr='';step=2;render()}
+async function setWm(v){try{const j=await api('/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({watermark:v})});U=j.user}catch(e){}}
+function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert('Voice input not supported in this browser');return}const r=new R();r.lang={ar:'ar-EG',en:'en-US',fr:'fr-FR',es:'es-ES'}[LANG];r.onresult=e=>{F.text=(F.text+' '+e.results[0][0].transcript).trim();$('#f_text').value=F.text};r.start()}
+async function make(){formErr='';$('#mk').disabled=true;const fd=new FormData();fd.append('text',F.text);['vtype','style','secs','voice'].forEach(k=>fd.append(k,F[k]));fd.append('research',F.research?'1':'0');fd.append('lang',F.vlang||LANG);F.files.forEach(f=>fd.append('photos',f));
+ try{const j=await api('/videos',{method:'POST',body:fd});cur=j.id;step=4;render();startPoll();const u=await api('/me');U=u.user}catch(e){formErr=em(e.code);render()}}
+let curV=null,vErr='';
+function resultView(){if(!curV)return `<div class="load"><div class="spin"></div>${t().loading}</div>`;const v=curV;
+ if(v.status=='failed')return `<div class="err">${esc(v.error||t().err.net)}</div><button onclick="retry()">${t().retry}</button>`;
+ if(v.status!='done')return `<div class="card load"><div class="spin"></div><div style="font-size:18px">${esc(v.message||t().loading)}</div><div class="bar" style="margin-top:12px"><b style="width:${v.progress}%"></b></div><div class="small" style="margin-top:6px">${v.progress}%</div></div>`;
+ return `<div class="card"><video controls playsinline src="/api/videos/${v.id}/file"></video><div class="own">${t().own.replace('{n}',esc(v.owner))}</div><div class="row" style="margin-top:10px"><a class="btn" href="/api/videos/${v.id}/file?dl=1" download>⬇ ${t().download}</a><button class="ghost" onclick="share('${v.id}')">↗ ${t().share}</button></div></div>
+ ${v.script?`<details class="card"><summary>${t().script}</summary><ol class="small">${v.script.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${(v.sources||[]).length?`<div class="small">${t().sources}: ${v.sources.map(esc).join('، ')} (Wikipedia)</div>`:''}</details>`:''}<button onclick="step=1;F.text='';F.files=[];curV=null;render()">${t().again}</button>`}
+async function share(id){try{const r=await fetch('/api/videos/'+id+'/file');const b=await r.blob();const f=new File([b],'hekaya.mp4',{type:'video/mp4'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='hekaya.mp4';a.click()}}catch(e){}}
+function startPoll(){clearInterval(poll);const tick=async()=>{try{const j=await api('/videos/'+cur);curV=j.video;if(['done','failed'].includes(curV.status))clearInterval(poll);if(view=='create'&&step==4)render()}catch(e){if(e.code=='net'){}}};tick();poll=setInterval(tick,2000)}
+async function retry(){try{await api('/videos/'+cur+'/retry',{method:'POST'});curV=null;startPoll();render()}catch(e){alert(em(e.code))}}
+let lib=null,libErr='';
+async function libView(){if(lib===null&&!libErr)api('/videos').then(j=>{lib=j.videos;render()}).catch(e=>{libErr=em(e.code);render()});
+ if(libErr)return `<div class="err">${libErr}</div><button onclick="libErr='';lib=null;render()">${t().retry}</button>`;if(lib===null)return `<div class="load"><div class="spin"></div>${t().loading}</div>`;if(!lib.length)return `<div class="card load">${t().empty}</div>`;
+ return lib.map(v=>`<div class="card"><b>${esc(v.title)}</b> <span class="badge">${v.status}</span><div class="small">${v.created.replace('T',' ')} ${v.secs?'· '+Math.round(v.secs)+'s':''}</div><div class="row" style="margin-top:8px"><button onclick="openV('${v.id}')">▶</button><button class="ghost" onclick="delV('${v.id}')">${t().del}</button></div></div>`).join('')}
+function openV(id){cur=id;curV=null;view='create';step=4;render();startPoll()}
+async function delV(id){if(!confirm(t().ask))return;try{await api('/videos/'+id,{method:'DELETE'});lib=null;render()}catch(e){alert(em(e.code))}}
+let pls=null,subMsg='';
+function plansView(){if(!pls){api('/plans').then(j=>{pls=j.plans;render()}).catch(e=>{pls=[];alert(em(e.code))});return `<div class="load"><div class="spin"></div>${t().loading}</div>`}
+ return pls.map(p=>`<div class="card ${U.plan==p.id?'on':''}"><h3>${esc(p.name)} ${U.plan==p.id?'<span class="badge">✓</span>':''}</h3><div>${t().price}: ${esc(p.price)}</div><div class="small">${p.daily} ${t().perday} · ≤${p.maxsec}s</div>${p.id!='free'&&U.plan!=p.id?`<button style="margin-top:8px" onclick="subscribe('${p.id}')">${t().sub}</button>`:''}</div>`).join('')+(subMsg?`<div class="card">${subMsg}</div>`:'')}
+async function subscribe(id){try{await api('/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:id})});subMsg=t().subok;render()}catch(e){alert(em(e.code))}}
+function setView(){return `<div class="card"><div>${esc(U.name)} · ${esc(U.email)}</div><div class="small">${U.plan_name} · ${t().used.replace('{u}',U.used).replace('{d}',U.daily)}</div><p><label>${t().lang}</label> ${langSel()}</p><label><input type="checkbox" style="width:auto" ${U.watermark?'checked':''} onchange="setWm(this.checked)"> ${t().wm}</label><p><button class="ghost" onclick="logout()">${t().logout}</button></p></div><details class="card"><summary>${t().legal}</summary>${legalHtml()}</details>`}
+async function logout(){await api('/logout',{method:'POST'}).catch(()=>{});U=null;lib=null;curV=null;render()}
+let adm=null;
+function admView(){if(!adm){api('/admin/overview').then(j=>{adm=j;render()}).catch(e=>{adm={users:[],requests:[],plans:[]};alert(em(e.code))});return `<div class="load"><div class="spin"></div>${t().loading}</div>`}
+ return `<div class="card"><h3>${t().plans}</h3>${adm.plans.map(p=>`<div class="row" style="margin:6px 0"><input id="pn_${p.id}" value="${esc(p.name)}"><input id="pp_${p.id}" value="${esc(p.price)}"><input id="pd_${p.id}" type="number" value="${p.daily}"><input id="pm_${p.id}" type="number" max="60" value="${p.maxsec}"><button onclick="savePlan('${p.id}')">💾</button></div>`).join('')}</div>
+ <div class="card"><h3>Requests</h3><table>${adm.requests.map(r=>`<tr><td>${esc(r.email)}</td><td>${esc(r.plan)}</td><td>${r.status}</td><td>${r.status=='pending'?`<button onclick="act(${r.user_id},'${r.plan}',${r.id})">✔</button>`:''}</td></tr>`).join('')||'<tr><td>—</td></tr>'}</table></div>
+ <div class="card"><h3>Users</h3><table>${adm.users.map(u=>`<tr><td>${esc(u.email)}${u.admin?' ★':''}</td><td>${u.plan}</td><td>${u.videos}</td><td><select onchange="act(${u.id},this.value)"><option>…</option>${adm.plans.map(p=>`<option value="${p.id}">${p.id}</option>`).join('')}</select></td></tr>`).join('')}</table></div>`}
+async function savePlan(id){try{await api('/admin/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,name:$('#pn_'+id).value,price:$('#pp_'+id).value,daily:$('#pd_'+id).value,maxsec:$('#pm_'+id).value})});pls=null;alert('✓')}catch(e){alert(em(e.code))}}
+async function act(uid,plan,rid){if(plan=='…')return;try{await api('/admin/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:uid,plan,req_id:rid,days:30})});adm=null;render()}catch(e){alert(em(e.code))}}
+async function render(){const a=$('#app');document.documentElement.dir=t().dir;document.documentElement.lang=LANG;
+ if(!U){a.innerHTML=authView();$('#nav').innerHTML='';return}
+ let h='';if(view=='create')h=head()+createView();else if(view=='lib')h=head()+`<h2>${t().my}</h2>`+await libView();else if(view=='plans')h=head()+`<h2>${t().plans}</h2>`+plansView();else if(view=='set')h=head()+`<h2>${t().settings}</h2>`+setView();else if(view=='adm')h=head()+`<h2>${t().admin}</h2>`+admView();
+ const keep=document.activeElement&&document.activeElement.id;a.innerHTML=h;
+ const items=[['create','✨',t().create],['lib','🎞',t().my],['plans','💎',t().plans],['set','⚙',t().settings]];if(U.admin)items.push(['adm','🛡',t().admin]);
+ $('#nav').innerHTML=`<nav>${items.map(i=>`<a class="${view==i[0]?'on':''}" onclick="view='${i[0]}';if(view=='lib')lib=null;if(view=='adm')adm=null;render()">${i[1]} ${i[2]}</a>`).join('')}</nav>`}
+(async()=>{$('#app').innerHTML=`<div class="load"><div class="spin"></div></div>`;try{const j=await api('/me');U=j.user;LANG=T[U.lang]?U.lang:LANG}catch(e){}render()})();
+</script></body></html>
